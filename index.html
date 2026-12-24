@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HR Formula rulebook</title>
-<meta name="claude:search" content="Official rulebook for the HR Formula racing league, run under the IFA. A dark race-control styled site with 17 articles: governance, sporting rules, points, flags, penalties, technical rules, stats, protests, driver licence, teams, race control, stewards, media, calendar, scenarios and a full penalty code list with copy-paste forms. Has a rule finder that opens any rule, an interactive points scale, licence meter and standings builder. Like an FIA rulebook.">
+<meta name="claude:search" content="Official rulebook for the HR Formula racing league, raced in CSR Racing and run under the IFA. A dark site with 24 articles: governance, sporting rules, points, penalties, car tiers, upgrades, tuning, drag race formats, penalty codes, forms and a CSR glossary with sources. Has a rule finder that opens any rule, an interactive points scale, licence meter and standings builder. Like an FIA rulebook for a drag racing game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -24,66 +24,37 @@ h1,h2,h3,h4,p{margin:0}h2,h3{text-wrap:balance}a{color:var(--yellow)}
 
 <!-- HERO -->
 <style>
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
-radial-gradient(900px 420px at 85% -10%,rgba(255,196,0,.16),transparent 60%),
-repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px),var(--carbon)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.top b{color:var(--ink);background:var(--yellow);padding:7px 10px;transform:skewX(-12deg);display:inline-block;letter-spacing:.2em}
-.top b span{display:inline-block;transform:skewX(12deg)}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center;padding:18px 0 34px}
-.kicker{font:700 13px/1 var(--mono);letter-spacing:.22em;color:var(--yellow);text-transform:uppercase;margin-bottom:14px}
-h1{font:900 clamp(78px,17.5vw,210px)/.78 var(--display);text-transform:uppercase;letter-spacing:-.01em;font-style:italic}
-h1 em{display:block;font-style:italic;color:transparent;-webkit-text-stroke:2px var(--yellow)}
-.sub{margin-top:22px;max-width:46ch;color:#d4d4cf;font-size:18px}
+.hero{border-bottom:1px solid var(--line);background:var(--carbon)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.top b{color:var(--ink);background:var(--yellow);padding:7px 11px;letter-spacing:.14em}
+.hero-grid{padding:36px 0 40px}
+.kicker{font:600 13px/1 var(--mono);letter-spacing:.14em;color:var(--yellow);text-transform:uppercase;margin-bottom:16px}
+h1{font:800 clamp(64px,13vw,150px)/.88 var(--display);text-transform:uppercase}
+h1 em{display:block;font-style:normal;color:var(--yellow)}
+.sub{margin-top:22px;max-width:56ch;color:#d4d4cf;font-size:18px}
 .sub strong{color:var(--text)}
-.lights{display:flex;gap:10px;margin:0 0 20px;align-items:center}
-.lamp{width:clamp(30px,6vw,46px);aspect-ratio:1;border-radius:50%;background:#2a1212;border:3px solid #000;box-shadow:inset 0 0 0 3px #1a0b0b;transition:background .15s,box-shadow .15s}
-.lights.on .lamp{background:var(--red);box-shadow:0 0 22px 4px rgba(255,59,48,.65),inset 0 0 0 3px #ff8b84}
-.lights .go{font:700 12px/1 var(--mono);letter-spacing:.18em;color:var(--mute);margin-left:8px;min-width:96px}
-.replay{margin-left:auto;font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid var(--line);padding:9px 12px;cursor:pointer}
-.replay:hover{border-color:var(--yellow);color:var(--yellow)}
-.track{background:linear-gradient(180deg,var(--panel),var(--carbon));border:1px solid var(--line);padding:16px;position:relative}
-.track svg{display:block;width:100%;height:auto}
-.track .tag{position:absolute;left:16px;top:12px;font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--mute)}
-.trk{fill:none;stroke:#2b2b35;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
-.trk2{fill:none;stroke:var(--yellow);stroke-width:2.5;stroke-dasharray:6 9;stroke-linecap:round;animation:dash 6s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-150}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stat{padding:18px 16px;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0}
-.stat b{display:block;font:800 clamp(34px,6vw,56px)/1 var(--display);color:var(--yellow);font-variant-numeric:tabular-nums}
-.stat span{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.chk{height:14px;background:conic-gradient(var(--text) 25%,var(--ink) 0 50%,var(--text) 0 75%,var(--ink) 0) 0 0/14px 14px;opacity:.9}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+.stat b{display:block;font:800 clamp(34px,6vw,52px)/1 var(--display);color:var(--text);font-variant-numeric:tabular-nums}
+.stat span{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chk{display:none}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 </style>
 <header class="hero">
   <div class="wrap">
-    <div class="top"><b><span>IFA</span></b><span>Edition 1.0 · 20 Dec 2026</span></div>
+    <div class="top"><b><span>IFA</span></b><span>Edition 1.1 · 24 Dec 2026</span></div>
     <div class="hero-grid">
       <div>
-        <div class="lights" id="lights" aria-hidden="true">
-          <i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i><i class="lamp"></i>
-          <span class="go" id="go">LIGHTS OUT</span>
-        </div>
-        <p class="kicker">Official Sporting &amp; Technical Regulations</p>
-        <h1>HR<em>Formula</em></h1>
-        <p class="sub">The complete rulebook of the HR Formula Championship, governed by the <strong>Internationale Formula Association</strong>. Read it once, race clean all season.</p>
-        <p style="margin-top:20px"><button class="replay" id="replay" type="button" style="margin-left:0">Replay the start</button></p>
-      </div>
-      <div class="track" aria-hidden="true">
-        <span class="tag">SECTOR MAP · ILLUSTRATION</span>
-        <svg viewBox="0 0 400 240" id="trk">
-          <path id="tp" class="trk" d="M60 170 C40 90 110 50 170 80 S250 150 300 100 S390 60 360 150 S290 215 220 190 S90 235 60 170Z"/>
-          <path class="trk2" d="M60 170 C40 90 110 50 170 80 S250 150 300 100 S390 60 360 150 S290 215 220 190 S90 235 60 170Z"/>
-          <g><rect x="52" y="160" width="16" height="4" fill="#f1f1ec"/><rect x="52" y="164" width="16" height="4" fill="#07070a"/></g>
-          <circle r="7" fill="#ffc400"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#tp"/></animateMotion></circle>
-        </svg>
+        <p class="kicker">Official Regulations</p>
+        <h1>HR <em>Formula</em></h1>
+        <p class="sub">The complete rulebook of the HR Formula Championship, governed by the <strong>Internationale Formula Association</strong>. Every rule, penalty and procedure for the season is here.</p>
       </div>
     </div>
   </div>
   <div class="chk"></div>
   <div class="wrap stats">
-    <div class="stat"><b>17</b><span>Articles</span></div>
+    <div class="stat"><b>24</b><span>Articles</span></div>
     <div class="stat"><b>25</b><span>Points for a win</span></div>
     <div class="stat"><b>12</b><span>Licence points = ban</span></div>
     <div class="stat"><b>2</b><span>Titles per season</span></div>
@@ -127,13 +98,13 @@ mark{background:var(--yellow);color:var(--ink);padding:0 2px}
 .none b{color:var(--text)}
 .quick{padding:34px 0 8px}
 .qhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.qhead h2{font:900 clamp(30px,6vw,46px)/.95 var(--display);text-transform:uppercase;font-style:italic}
+.qhead h2{font:900 clamp(30px,6vw,46px)/.95 var(--display);text-transform:uppercase}
 .qhead p{color:var(--mute);font-size:15px}
 .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media (max-width:860px){.qgrid{grid-template-columns:repeat(2,1fr)}}
 .qb{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:16px;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
 .qb:hover{transform:translateY(-3px);border-color:var(--yellow)}
-.qb b{font:900 clamp(30px,7vw,44px)/.9 var(--display);font-style:italic;color:var(--yellow);font-variant-numeric:tabular-nums}
+.qb b{font:900 clamp(30px,7vw,44px)/.9 var(--display);color:var(--yellow);font-variant-numeric:tabular-nums}
 .qb span{font:500 14px/1.3 var(--body);color:#cfcfca}
 .qb i{position:absolute;right:12px;top:12px;font:700 11px/1 var(--mono);font-style:normal;color:var(--mute);letter-spacing:.08em}
 .try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
@@ -185,6 +156,10 @@ details.rule .rb{padding-bottom:10px}
     <button class="qb" type="button" data-go="5.4"><i>RULE 5.4</i><b>2 tyres</b><span>Compounds needed in races over 20 laps</span></button>
     <button class="qb" type="button" data-go="2.3"><i>RULE 2.3</i><b>10 min</b><span>Check-in closes before lights out</span></button>
     <button class="qb" type="button" data-go="5.6"><i>RULE 5.6</i><b>60 sec</b><span>Offline longer than this is a DNF</span></button>
+    <button class="qb" type="button" data-go="21.1"><i>RULE 21.1</i><b>Stage 2</b><span>Nitrous stage that unlocks nitrous tuning</span></button>
+    <button class="qb" type="button" data-go="21.1"><i>RULE 21.1</i><b>Stage 4</b><span>Transmission stage that unlocks final drive tuning</span></button>
+    <button class="qb" type="button" data-go="19.1"><i>RULE 19.1</i><b>5 tiers</b><span>Car tiers in the game, Tier 1 to Tier 5</span></button>
+    <button class="qb" type="button" data-go="23.1"><i>RULE 23.1</i><b>Best of 3</b><span>Match format in a knockout round</span></button>
   </div>
   <div class="try" id="pops"><span>Popular searches</span></div>
   <div class="tools"><button class="reset" id="expall" type="button">Open all rules</button><button class="reset" id="colall" type="button">Collapse all rules</button></div>
@@ -192,14 +167,18 @@ details.rule .rb{padding-bottom:10px}
 <section class="wrap" style="padding:30px 0 0" aria-labelledby="toch"><div class="qhead"><h2 id="toch">Contents</h2><p>Every rule, one tap away.</p></div><div id="toc" class="tocgrid"></div></section>
 <div class="bar" id="bar" hidden><span id="bartxt"></span><button id="showall" type="button">Show all rules</button></div>
 
+<style>
+.part,.card,.d{transition:border-color .15s}
+.card:hover,.d:hover,.part:hover{border-color:#4a4a58}
+</style>
 <main id="rules" class="wrap">
 
 <!-- ARTICLE 1 -->
 <style>
 .art{padding:56px 0 18px;scroll-margin-top:118px}
 .ah{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;border-bottom:3px solid var(--yellow);padding-bottom:18px;margin-bottom:26px}
-.no{grid-row:span 2;font:900 clamp(78px,16vw,150px)/.8 var(--display);color:transparent;-webkit-text-stroke:2px #3a3a46;font-style:italic;font-variant-numeric:tabular-nums}
-.ah h2{font:900 clamp(34px,7vw,64px)/.92 var(--display);text-transform:uppercase;font-style:italic}
+.no{grid-row:span 2;font:900 clamp(78px,16vw,150px)/.8 var(--display);color:transparent;-webkit-text-stroke:1px #3a3a46;font-variant-numeric:tabular-nums}
+.ah h2{font:900 clamp(34px,7vw,64px)/.92 var(--display);text-transform:uppercase}
 .ah .lead{color:#c9c9c4;max-width:60ch;font-size:17px;align-self:start}
 @media (max-width:560px){.ah{grid-template-columns:1fr}.no{grid-row:auto}}
 h3{font:800 24px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:34px 0 14px;display:flex;gap:12px;align-items:baseline}
@@ -289,7 +268,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
     <div class="step"><small>Session 1</small><span class="big">20<span style="font-size:.5em"> min</span></span><b>Practice</b><p>Setup and track learning.</p></div>
     <div class="step"><small>Session 2</small><span class="big">15<span style="font-size:.5em"> min</span></span><b>Qualifying</b><p>Sets the starting grid.</p></div>
     <div class="step opt"><small>Session 3 · optional</small><span class="big">30<span style="font-size:.5em">%</span></span><b>Sprint</b><p>Of race distance. Reduced points. The calendar names the rounds.</p></div>
-    <div class="step fin"><small>Session 4</small><span class="big">45<span style="font-size:.5em"> min max</span></span><b>Feature race</b><p>50 to 60% of the full lap count. Main championship race.</p></div>
+    <div class="step fin"><small>Session 4</small><span class="big">35-45<span style="font-size:.5em"> laps</span></span><b>Feature race</b><p>Race length is 35 to 45 laps, set in the event bulletin. Main championship race.</p></div>
   </div>
 
   <h3><span>2.2</span> Entries and eligibility</h3>
@@ -314,6 +293,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
   <h3><span>2.4</span> Qualifying</h3>
   <ul class="r">
     <li>The fastest valid lap sets pole position.</li>
+    <li>The driver on pole is awarded 1 championship point (Article 3.2).</li>
     <li>A lap that breaks track limits is deleted.</li>
     <li>Equal lap times are ranked by who set the time first.</li>
     <li>Blocking a driver on a flying lap is a penalty offence (Article 4).</li>
@@ -392,7 +372,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
   <h3><span>3.2</span> Bonus points</h3>
   <div class="grid g2">
     <div class="card"><span class="tagline">Fastest lap</span><div class="big">+1</div><p>Feature race only, and only if the driver finishes in the top 10.</p></div>
-    <div class="card"><span class="tagline">Pole position</span><div class="big">0</div><p>No points. It is recorded as a statistic.</p></div>
+    <div class="card"><span class="tagline">Pole position</span><div class="big">+1</div><p>Awarded to the fastest qualifier in a feature race weekend. It is also recorded as a statistic.</p></div>
   </div>
 
   <h3><span>3.3</span> Shortened races</h3>
@@ -473,7 +453,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
   <ol class="r">
     <li>Keep at least one wheel inside the white lines at all times.</li>
     <li>A driver who leaves the track and gains an advantage must give the position back.</li>
-    <li>Defend your line once per straight, and do not move after the other car commits to a pass.</li>
+    <li>A driver may make one move to defend a position. A second move to cover the same attacker is a penalty. Do not move after the other car commits to a pass.</li>
     <li>Never push another car off the track or drive into a car on purpose.</li>
     <li>When overtaken cleanly, give room. An attacker must not dive in without space.</li>
     <li>Do not drive slowly or erratically without reason, and do not block the racing line after a spin.</li>
@@ -572,6 +552,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
     <tbody>
       <tr><td>Traction control</td><td>Allowed, level set by the Council</td></tr>
       <tr><td>ABS</td><td>Allowed, level set by the Council</td></tr>
+      <tr><td>Brake assist</td><td>Not allowed in any session</td></tr>
       <tr><td>Steering assist</td><td>Not allowed in the feature race</td></tr>
       <tr><td>Auto gears</td><td>Free choice</td></tr>
       <tr><td>Racing line</td><td>Free choice, shown to the driver only</td></tr>
@@ -752,6 +733,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
     <li>Confirm the game platform and the aid settings in 5.3.</li>
     <li>Confirm race length, lap counts and the sprint calendar in 2.1.</li>
     <li>Confirm the number of teams and the points scale for a bigger grid.</li>
+    <li>Confirm the CSR Racing version, the race distance and whether head-to-head live races are used (Article 23).</li>
     <li>Add the season calendar once circuits and dates are chosen.</li>
   </ul>
 </section>
@@ -1070,7 +1052,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
     <div class="card qa"><h4>Someone hit me from behind and I lost places. What do I get?</h4><p>The driver behind is normally at fault and takes a penalty. The Stewards may order the positions swapped back within 2 laps if the driver at fault gained.</p><span class="ref">RULE 4.3 · CODE C-01</span></div>
     <div class="card qa"><h4>I went off the track to avoid a crash. Is that a penalty?</h4><p>No, if you avoided a crash and kept no advantage. If you gained a place, give it back.</p><span class="ref">RULE 4.2 · CODE T-03</span></div>
     <div class="card qa"><h4>The car behind is much faster and a blue flag shows. What do I do?</h4><p>Let it pass within 2 corners. Ignoring it is a 5-second penalty.</p><span class="ref">RULE 4.1 · CODE T-06</span></div>
-    <div class="card qa"><h4>Can I defend more than once on a straight?</h4><p>No. One move per straight, and no move after the other car commits to the pass.</p><span class="ref">RULE 4.2 · CODE T-08</span></div>
+    <div class="card qa"><h4>How many times can I defend?</h4><p>No. One move to defend is allowed. A second move against the same car is a penalty, and so is any move after the other car commits to the pass.</p><span class="ref">RULE 4.2 · CODE T-08</span></div>
   </div>
 
   <h3><span>16.3</span> Penalties and results</h3>
@@ -1085,7 +1067,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
   <div class="grid g2">
     <div class="card qa"><h4>Lag made my car jump into another car.</h4><p>If the Stewards can see it was lag, it is a racing incident. A driver who often causes lag may be asked to fix their connection or sit out.</p><span class="ref">RULE 4.3 · 2.2</span></div>
     <div class="card qa"><h4>I crossed the line, then lost connection.</h4><p>You are classified if you finished the lap count of at least 90% of the winner's laps.</p><span class="ref">RULE 1.2</span></div>
-    <div class="card qa"><h4>The lobby crashed on lap 15 of 20.</h4><p>The result is the order at the end of the last completed lap, with the reduced points scale for the distance run.</p><span class="ref">RULE 12.7 · 3.3</span></div>
+    <div class="card qa"><h4>The lobby crashed on lap 20 of 40.</h4><p>The result is the order at the end of the last completed lap, with the reduced points scale for the distance run.</p><span class="ref">RULE 12.7 · 3.3</span></div>
   </div>
 
   <h3><span>16.5</span> Teams and media</h3>
@@ -1100,7 +1082,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
   <header class="ah"><span class="no">17</span><h2>Penalty codes, abbreviations and forms</h2><p class="lead">Every offence has a code, so a decision can be read in one line. This is the full list, with the forms drivers and Stewards use.</p></header>
 
   <h3><span>17.1</span> Penalty codes</h3>
-  <p style="color:#d0d0cb;max-width:70ch;margin-bottom:14px">A code has a letter for its group and a number. Group letters: S start, T track and driving, C collision, Q qualifying, P pit lane, E technical, R race admin, B conduct, A integrity.</p>
+  <p style="color:#d0d0cb;max-width:70ch;margin-bottom:14px">A code has a letter for its group and a number. Group letters: S start, T track and driving, C collision, Q qualifying, P pit lane, E technical, R race admin, B conduct, A integrity, D drag racing in CSR.</p>
   <div class="pf" id="pf" role="group" aria-label="Filter codes by group">
     <button type="button" data-cat="all" aria-pressed="true">All</button>
     <button type="button" data-cat="S" aria-pressed="false">S Start</button>
@@ -1112,6 +1094,7 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
     <button type="button" data-cat="R" aria-pressed="false">R Admin</button>
     <button type="button" data-cat="B" aria-pressed="false">B Conduct</button>
     <button type="button" data-cat="A" aria-pressed="false">A Integrity</button>
+    <button type="button" data-cat="D" aria-pressed="false">D Drag</button>
   </div>
   <div class="tw codes"><table>
     <thead><tr><th>Code</th><th>Offence</th><th>Penalty</th><th>Licence pts</th><th>Rule</th></tr></thead>
@@ -1155,6 +1138,15 @@ ul.r li::after{content:"";position:absolute;left:15px;top:50%;width:8px;height:8
       <tr data-cat="A"><td>A-01</td><td>Racing on a second account</td><td><span class="sev s4">Disqualified from season</span></td><td class="num">4</td><td class="num">2.2</td></tr>
       <tr data-cat="A"><td>A-02</td><td>False protest or doctored evidence</td><td><span class="sev s4">Suspended for 1 event</span></td><td class="num">4</td><td class="num">13.4</td></tr>
       <tr data-cat="A"><td>A-03</td><td>Using an exploit or changing lobby settings for advantage</td><td><span class="sev s4">Disqualified from event</span></td><td class="num">4</td><td class="num">4.6</td></tr>
+      <tr data-cat="D"><td>D-01</td><td>Car, tier or PP different from the declaration</td><td><span class="sev s3">Loses the match</span></td><td class="num">2</td><td class="num">19.4</td></tr>
+      <tr data-cat="D"><td>D-02</td><td>Car above the class limit (tier or Max PP)</td><td><span class="sev s3">Loses the match</span></td><td class="num">2</td><td class="num">19.3</td></tr>
+      <tr data-cat="D"><td>D-03</td><td>Tune changed after the lock</td><td><span class="sev s3">Loses the match</span></td><td class="num">2</td><td class="num">21.4</td></tr>
+      <tr data-cat="D"><td>D-04</td><td>Using the gold Mechanic boost</td><td><span class="sev s3">Loses the match</span></td><td class="num">2</td><td class="num">20.5</td></tr>
+      <tr data-cat="D"><td>D-05</td><td>Edited screenshot or recording</td><td><span class="sev s4">Suspended for 1 event</span></td><td class="num">4</td><td class="num">23.4</td></tr>
+      <tr data-cat="D"><td>D-06</td><td>No proof of the result</td><td><span class="sev s3">Loses the match</span></td><td class="num">0</td><td class="num">23.4</td></tr>
+      <tr data-cat="D"><td>D-07</td><td>Not ready after the match call</td><td><span class="sev s1">Warning, then forfeit</span></td><td class="num">0</td><td class="num">23.3</td></tr>
+      <tr data-cat="D"><td>D-08</td><td>Quitting a run on purpose</td><td><span class="sev s3">Loses the match</span></td><td class="num">2</td><td class="num">23.6</td></tr>
+      <tr data-cat="D"><td>D-09</td><td>Macros or auto-tap tools</td><td><span class="sev s4">Disqualified from season</span></td><td class="num">4</td><td class="num">20.5</td></tr>
     </tbody>
   </table></div>
   <p class="note">Licence points follow Article 4.5: a 5-second penalty adds 1, a 10-second penalty adds 2, a drive-through or grid drop adds 3, and a disqualification adds 4.</p>
@@ -1232,6 +1224,367 @@ Discord contact:</pre></div>
   </div>
 </section>
 
+<!-- ARTICLES 18 to 24: CSR RACING -->
+<style>
+.src{display:inline-flex;gap:8px;align-items:center;font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;margin:0 0 14px}
+.src::before{content:"";width:8px;height:8px;background:currentColor;transform:skewX(-12deg)}
+.src.g{color:var(--blue);background:rgba(58,160,255,.1);border:1px solid rgba(58,160,255,.35)}
+.src.l{color:var(--yellow);background:rgba(255,196,0,.08);border:1px solid rgba(255,196,0,.35)}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:860px){.parts{grid-template-columns:repeat(2,1fr)}}
+.part{background:var(--panel);border:1px solid var(--line);padding:16px;position:relative;overflow:hidden}
+.part b{display:block;font:800 22px/1 var(--display);text-transform:uppercase;margin-bottom:8px}
+.part span{font-size:14px;color:#bdbdb8;display:block}
+.part i{position:absolute;right:-6px;top:-14px;font:900 74px/1 var(--display);font-style:italic;color:rgba(255,255,255,.04)}
+.part em{display:inline-block;margin-top:10px;font:700 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--ink);background:var(--yellow);padding:6px 8px}
+.part em.no{background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+.bracket{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:center}
+@media (max-width:700px){.bracket{grid-template-columns:repeat(2,1fr)}}
+.bracket div{background:var(--panel);border:1px solid var(--line);padding:14px;position:relative}
+.bracket div::after{content:"";position:absolute;right:-12px;top:50%;width:12px;border-top:2px solid var(--yellow)}
+.bracket div:last-child::after{display:none}
+.bracket small{display:block;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase;margin-bottom:8px}
+.bracket b{font:800 20px/1.05 var(--display);text-transform:uppercase}
+.srcs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.srcs li{background:var(--panel);border:1px solid var(--line);padding:12px 16px;font-size:15px;color:#cfcfca}
+.srcs a{font-weight:600}
+</style>
+
+<section class="art" id="a18" data-title="CSR edition">
+  <header class="ah"><span class="no">18</span><h2>CSR Racing edition</h2><p class="lead">HR Formula races are run in CSR Racing, a straight-line drag racing game. This article says how the rulebook applies to it.</p></header>
+
+  <h3><span>18.1</span> About the game</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <ul class="r">
+    <li>CSR Racing is a free-to-play mobile drag racing game. The first game came out in 2012 and CSR Racing 2 followed on 29 June 2016.</li>
+    <li>Players do not steer, brake or accelerate. They tap the screen to time gear changes and to fire nitrous.</li>
+    <li>Races are run over a quarter-mile or a half-mile, depending on the event.</li>
+    <li>Cars are grouped into five tiers, and each car has a performance rating called PP.</li>
+    <li>Cars are improved with upgrade parts, fusion parts and tuning. A game update can change any of these numbers.</li>
+  </ul>
+
+  <h3><span>18.2</span> How the circuit rules apply to CSR</h3>
+  <p class="src l">League rule set by the IFA Council</p>
+  <div class="tw"><table>
+    <thead><tr><th>Circuit rule</th><th>In CSR Racing</th></tr></thead>
+    <tbody>
+      <tr><td>Qualifying lap (2.4)</td><td>Qualifying runs. The best elapsed time (ET) sets the seed.</td></tr>
+      <tr><td>Grid and pole (2.5)</td><td>The bracket. The fastest qualifier is seed 1.</td></tr>
+      <tr><td>Fastest lap (3.2)</td><td>Quickest ET of the event.</td></tr>
+      <tr><td>Setup (5.2)</td><td>Upgrades and tuning (Articles 20 and 21).</td></tr>
+      <tr><td>Car specification (5.1)</td><td>Car classes and the car declaration (Article 19).</td></tr>
+      <tr><td>Disconnect (5.6)</td><td>Failed runs and quitting (Article 23.6).</td></tr>
+      <tr><td>Flags, safety car, formation lap (2.6, 4.1)</td><td>Not used. There is no track to marshal.</td></tr>
+      <tr><td>Pit lane and tyre compounds (5.4, 5.5)</td><td>Not used. Tyre choice is the tires upgrade and tuning.</td></tr>
+      <tr><td>Track limits and lap rules (4.2)</td><td>Not used.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The Not used rules stay in this edition so the full rulebook is in one place. The IFA Council may remove them once the league has run a season in CSR Racing.</p>
+
+  <h3><span>18.3</span> Game version</h3>
+  <p class="src l">League rule set by the IFA Council</p>
+  <ul class="r">
+    <li>Every driver races on the current version of the game from the app store.</li>
+    <li>The Race Director names the game version in the event notes.</li>
+    <li>A driver on another version is not allowed to start (code E-03).</li>
+  </ul>
+</section>
+
+<section class="art" id="a19" data-title="Cars">
+  <header class="ah"><span class="no">19</span><h2>Cars, tiers and classes</h2><p class="lead">Every car has a tier, a PP rating and a star rating. Events are set by tier or by PP so the field stays fair.</p></header>
+
+  <h3><span>19.1</span> Tiers</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <ul class="r">
+    <li>Cars are placed in tiers based on performance. A car's tier is shown next to its rating, for example T1 for Tier 1.</li>
+    <li>The higher the tier, the faster the cars, the better the rewards and the harder the events.</li>
+    <li>Higher tiers have faster gearbox shifts, lower weight, more grip and more power. More power also means more wheelspin, so top-tier cars are harder to handle.</li>
+    <li>A higher-tier car can only be used in Regulation Races of lower tiers. For example, a Tier 5 car can race in Regulation Races of Tiers 1 to 4.</li>
+  </ul>
+
+  <h3><span>19.2</span> What makes a car fast</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="grid g4">
+    <div class="card"><span class="tagline">Stat</span><h4>Power</h4><p>Speeds up acceleration. More power also means more wheelspin.</p></div>
+    <div class="card"><span class="tagline">Stat</span><h4>Weight</h4><p>A lighter car accelerates faster.</p></div>
+    <div class="card"><span class="tagline">Stat</span><h4>Grip</h4><p>How well the tires hold the road when you launch.</p></div>
+    <div class="card"><span class="tagline">Stat</span><h4>Shift time</h4><p>How quickly the gearbox changes gear.</p></div>
+    <div class="card"><span class="tagline">Rating</span><h4>PP</h4><p>The performance rating of the car, stock or upgraded. Buying parts raises it.</p></div>
+    <div class="card"><span class="tagline">Rating</span><h4>Evo points</h4><p>Extra performance from fusion parts and tuning (Article 21).</p></div>
+    <div class="card"><span class="tagline">Rating</span><h4>Stars</h4><p>A car has 1 to 5 stars. The stars set how many fusion parts it can take.</p></div>
+    <div class="card"><span class="tagline">Drive type</span><h4>AWD, FWD, RWD</h4><p>Some events only allow one drive type.</p></div>
+  </div>
+
+  <h3><span>19.3</span> League classes and event limits</h3>
+  <p class="src l">League rule set by the IFA Council</p>
+  <div class="tw"><table>
+    <thead><tr><th>Event setting</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Tier event</td><td>Every driver uses a car of the tier named in the event notes.</td></tr>
+      <tr><td>Max PP event</td><td>A car's PP may not be above the limit. A driver may remove upgrade parts to get under the limit.</td></tr>
+      <tr><td>Drive type event</td><td>Only AWD, FWD or RWD cars, as named in the event notes.</td></tr>
+      <tr><td>Manufacturer event</td><td>Only cars from the named manufacturer.</td></tr>
+      <tr><td>Open event</td><td>Any car. PP and tier are still declared.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A car above the class limit loses the match under code D-02.</p>
+
+  <h3><span>19.4</span> Car declaration</h3>
+  <p class="src l">League rule set by the IFA Council</p>
+  <ol class="r">
+    <li>Before check-in closes, each driver posts a screenshot of their garage in the race channel.</li>
+    <li>The screenshot shows the car name, tier, star rating, PP, Evo points, upgrade stages and fusion parts.</li>
+    <li>The Race Director confirms the car fits the event.</li>
+    <li>A driver may change cars between rounds, but not between the matches of one round.</li>
+    <li>A car that differs from the declaration loses the match under code D-01.</li>
+  </ol>
+</section>
+
+<section class="art" id="a20" data-title="Upgrades">
+  <header class="ah"><span class="no">20</span><h2>Upgrades and parts</h2><p class="lead">Seven parts, six stages and a fusion system. This is what each does, and what the league allows.</p></header>
+
+  <h3><span>20.1</span> The seven parts</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="parts">
+    <div class="part"><i>1</i><b>Engine</b><span>Raises power.</span><em class="no">NOT TUNABLE</em></div>
+    <div class="part"><i>2</i><b>Turbo</b><span>Raises power.</span><em class="no">NOT TUNABLE</em></div>
+    <div class="part"><i>3</i><b>Intake</b><span>Raises power.</span><em class="no">NOT TUNABLE</em></div>
+    <div class="part"><i>4</i><b>Nitrous</b><span>Gives the nitrous boost you fire in a race.</span><em>TUNING AT STAGE 2</em></div>
+    <div class="part"><i>5</i><b>Body</b><span>Changes weight and look.</span><em class="no">NOT TUNABLE</em></div>
+    <div class="part"><i>6</i><b>Tires</b><span>Raises grip.</span><em>TUNING AT STAGE 3</em></div>
+    <div class="part"><i>7</i><b>Transmission</b><span>Changes shift time and gearing.</span><em>TUNING AT STAGE 4</em></div>
+  </div>
+  <p class="note">Each part can raise power, grip or shift time, or reduce weight. Some parts trade a gain in one stat for a loss in another.</p>
+
+  <h3><span>20.2</span> Stages and delivery</h3>
+  <p class="src g">Game facts from a community wiki. Times can change with updates.</p>
+  <ul class="r">
+    <li>Stages 1, 2 and 3 install instantly.</li>
+    <li>Stages 4 and 5 are import parts. They arrive after a delivery time, or at once if the player spends gold.</li>
+    <li>Stage 6 parts are brand and model specific. They need stages 1 to 5 installed first and are not available for Tier 1 cars.</li>
+  </ul>
+  <div class="tw" style="margin-top:12px"><table>
+    <thead><tr><th>Car tier</th><th>Delivery time for stage 4 and 5 parts</th></tr></thead>
+    <tbody>
+      <tr><td>Tier 1</td><td class="num">20 minutes</td></tr>
+      <tr><td>Tier 2</td><td class="num">45 minutes</td></tr>
+      <tr><td>Tier 3</td><td class="num">90 minutes</td></tr>
+      <tr><td>Tier 4</td><td class="num">180 minutes (3 hours)</td></tr>
+      <tr><td>Tier 5</td><td class="num">360 minutes (6 hours)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span>20.3</span> Fusion parts</h3>
+  <p class="src g">Game facts from a community wiki</p>
+  <ul class="r">
+    <li>Fusion parts are won from key rolls, goals, cup and daily races, live races, or by stripping a car.</li>
+    <li>They come in three rarities: Uncommon, Rare and Epic. They are brand-specific.</li>
+    <li>A car's star rating, 1 to 5, sets how many fusion parts it can take.</li>
+    <li>Removing fusion parts costs gold.</li>
+    <li>A car must have fusion parts fitted to have Evo points.</li>
+  </ul>
+
+  <h3><span>20.4</span> Cash and gold</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="grid g2">
+    <div class="card"><span class="tagline">Cash</span><h4>Buys the basics</h4><p>Cash buys part upgrades, new cars and decals. Race cash goes up with perfect starts, perfect shifts and higher tiers.</p></div>
+    <div class="card"><span class="tagline">Gold</span><h4>Buys speed</h4><p>Gold skips delivery times and buys special cars and decals. A pre-race Mechanic boost can also be bought with gold.</p></div>
+  </div>
+
+  <h3><span>20.5</span> League upgrade rules</h3>
+  <p class="src l">League rule set by the IFA Council</p>
+  <ol class="r">
+    <li>Any part earned or bought in the game is allowed, including fusion parts and stage 6 parts.</li>
+    <li>Parts must be fitted and shown in the car declaration before check-in closes. A part still in delivery does not count.</li>
+    <li>The Mechanic boost bought with gold is not allowed in league races (code D-04).</li>
+    <li>Third-party tools, macros and auto-tap apps are not allowed (code D-09).</li>
+  </ol>
+</section>
+
+<section class="art" id="a21" data-title="Tuning">
+  <header class="ah"><span class="no">21</span><h2>Tuning, PP and the dyno</h2><p class="lead">Upgrades build the car. Tuning decides how well it delivers the power. Both are checked before every round.</p></header>
+
+  <h3><span>21.1</span> The three tuning controls</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="tw"><table>
+    <thead><tr><th>Control</th><th>Unlocks at</th><th>What it balances</th></tr></thead>
+    <tbody>
+      <tr><td>Nitrous</td><td>Stage 2 nitrous</td><td>Short, powerful boosts against longer, sustained boosts</td></tr>
+      <tr><td>Tires</td><td>Stage 3 tires</td><td>Acceleration against grip (tire pressure)</td></tr>
+      <tr><td>Transmission (final drive)</td><td>Stage 4 transmission</td><td>Acceleration against top speed</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="r" style="margin-top:12px">
+    <li>A plus number means the setting generally improves the car. A minus number means the opposite.</li>
+    <li>Tuning can cover a weak spot. If a car has poor grip, tire pressure can help.</li>
+    <li>Visit the tuning screen again after every upgrade, in case the new part changed the balance.</li>
+  </ul>
+
+  <h3><span>21.2</span> PP and Evo points</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="grid g2">
+    <div class="card"><span class="tagline">PP</span><h4>Performance points</h4><p>The performance of your car, stock or upgraded.</p></div>
+    <div class="card"><span class="tagline" style="color:var(--blue)">Evo points</span><h4>Extra from tuning</h4><p>Shown in blue. They come from fusion parts and tuning. The higher the Evo points, the faster the car.</p></div>
+  </div>
+
+  <h3><span>21.3</span> Testing a tune</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <ul class="r">
+    <li>A test run is free.</li>
+    <li>A dyno session costs a small fee and shows exact numbers.</li>
+    <li>There is no single best tune for every car. Test one change at a time and judge it by ET.</li>
+    <li>On a half-mile race, giving up some launch for top speed usually pays, because the longer distance lets the car build speed.</li>
+  </ul>
+
+  <h3><span>21.4</span> League tuning rules</h3>
+  <p class="src l">League rule set by the IFA Council</p>
+  <ol class="r">
+    <li>The tune is locked when check-in closes.</li>
+    <li>The car declaration includes a screenshot of the tuning screen.</li>
+    <li>A driver may not change the tune between the matches of one round. A tune may change between rounds.</li>
+    <li>The Race Director may ask for a new tuning screenshot at any time. A tune that differs from the locked one loses the match under code D-03.</li>
+  </ol>
+</section>
+
+<section class="art" id="a22" data-title="Race types">
+  <header class="ah"><span class="no">22</span><h2>Race types and driving skill</h2><p class="lead">The game has several race types. Know what each one is, and which skills win drag races.</p></header>
+
+  <h3><span>22.1</span> Race types in the game</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="tw"><table>
+    <thead><tr><th>Race type</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>Regulation</td><td>Always available. Three difficulties: Rookie, Amateur and Pro. Fixed cash payout. Any car can enter a lower-tier one.</td></tr>
+      <tr><td>Ladder</td><td>A series of races against tougher opponents. There are 24 per tier, ending in quarter-final, semi-final and final.</td></tr>
+      <tr><td>Daily Battles</td><td>Change every day. You are loaned the same car as your opponent, so the field is level.</td></tr>
+      <tr><td>Restriction</td><td>You must strip parts or meet a power or weight limit. Some need a drive type: AWD, FWD or RWD.</td></tr>
+      <tr><td>Crew battles</td><td>Beat the crew racers, then beat the crew leader three times to move up a tier.</td></tr>
+      <tr><td>Car-specific and Manufacturer</td><td>Only one car, or only cars from one maker, can enter.</td></tr>
+      <tr><td>Live Races</td><td>Real-time races against other players. A better car earns a higher reward.</td></tr>
+      <tr><td>Cup events</td><td>Timed events added regularly, such as the Piston Cup and the Fusion Trials.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span>22.2</span> Skills that win a drag race</h3>
+  <p class="src g">Game facts from published CSR guides</p>
+  <div class="grid g4">
+    <div class="card"><span class="tagline">Launch</span><h4>Perfect start</h4><p>Launch right as the lights go green. It adds cash and cuts your ET.</p></div>
+    <div class="card"><span class="tagline">Gears</span><h4>Perfect shift</h4><p>Shift when the needle enters the green zone. Perfect and good shifts raise payouts.</p></div>
+    <div class="card"><span class="tagline">Boost</span><h4>Nitrous</h4><p>Fire it when you have bought it. A bought nitrous is wasted if you forget it.</p></div>
+    <div class="card"><span class="tagline">Distance</span><h4>Quarter or half</h4><p>Quarter-mile favours a fast launch. Half-mile favours top speed.</p></div>
+  </div>
+</section>
+
+<section class="art" id="a23" data-title="Drag format">
+  <header class="ah"><span class="no">23</span><h2>League drag format</h2><p class="lead">How an HR Formula event runs in CSR Racing: runs, brackets, proof and results.</p></header>
+  <p class="src l">League rules set by the IFA Council</p>
+
+  <h3><span>23.1</span> Event format</h3>
+  <div class="bracket">
+    <div><small>Step 1</small><b>Practice runs</b></div>
+    <div><small>Step 2</small><b>Qualifying: 3 timed runs, best ET counts</b></div>
+    <div><small>Step 3</small><b>Bracket: seed 1 plays the last seed</b></div>
+    <div><small>Step 4</small><b>Knockout, best of 3, final best of 5</b></div>
+  </div>
+  <ul class="r" style="margin-top:12px">
+    <li>Sprint rounds use a single run per match instead of a best of 3.</li>
+    <li>If the number of drivers is not a power of 2, the top seeds get a bye.</li>
+    <li>The event notes name the distance, tier or PP limit and the race mode.</li>
+  </ul>
+
+  <h3><span>23.2</span> How a match is raced</h3>
+  <ol class="r">
+    <li>The Race Director calls the match in the race channel and names both drivers.</li>
+    <li>Both drivers confirm they are ready in the voice channel.</li>
+    <li>If the game allows a head-to-head live race, the two drivers race each other.</li>
+    <li>If not, both drivers run the same event on the same distance, and the ET on each result screen is compared.</li>
+    <li>The driver with the lower ET wins the run.</li>
+  </ol>
+
+  <h3><span>23.3</span> Being on time</h3>
+  <ul class="r">
+    <li>A driver must be ready within 5 minutes of the match call.</li>
+    <li>A first late call is a warning. After that, the driver forfeits the match (code D-07).</li>
+  </ul>
+
+  <h3><span>23.4</span> Proof of result</h3>
+  <ul class="r">
+    <li>Both drivers record the screen from the car screen to the result screen.</li>
+    <li>The result screen must show ET, speed and the shift ratings.</li>
+    <li>Both drivers post the proof in the race channel within 10 minutes of the run.</li>
+    <li>A match with no proof is lost (code D-06). An edited screenshot or recording is code D-05.</li>
+  </ul>
+
+  <h3><span>23.5</span> Ties</h3>
+  <p style="color:#d0d0cb;max-width:70ch">If two ETs are equal to every digit shown, the run is repeated once. If it ties again, the driver with the better qualifying seed wins the run.</p>
+
+  <h3><span>23.6</span> Crashes, lag and quitting</h3>
+  <ul class="r">
+    <li>If the game crashes during a run, both drivers rerun it once.</li>
+    <li>A driver who quits a run on purpose loses the match (code D-08).</li>
+    <li>A driver whose game keeps failing may be asked to fix the problem or sit out the next round.</li>
+  </ul>
+
+  <h3><span>23.7</span> Points in a drag event</h3>
+  <ul class="r">
+    <li>Final finishing places use the feature points scale in Article 3.1.</li>
+    <li>The two losing semi-finalists take 3rd and 4th, ranked by their best qualifying ET.</li>
+    <li>The driver with the quickest single ET of the event earns the fastest lap point.</li>
+  </ul>
+
+  <h3><span>23.8</span> Drag statistics</h3>
+  <div class="dgrid">
+    <div class="d"><b>Best ET</b><span>The quickest elapsed time a driver has ever set in a league event</span></div>
+    <div class="d"><b>Average ET</b><span>The mean ET across all counted runs</span></div>
+    <div class="d"><b>Match record</b><span>Matches won and lost</span></div>
+    <div class="d"><b>Finals</b><span>Number of finals reached</span></div>
+    <div class="d"><b>Perfect start rate</b><span>Perfect starts divided by runs, as a percentage</span></div>
+    <div class="d"><b>Perfect shift rate</b><span>Perfect shifts divided by all shifts, as a percentage</span></div>
+  </div>
+</section>
+
+<section class="art" id="a24" data-title="Glossary">
+  <header class="ah"><span class="no">24</span><h2>CSR glossary and sources</h2><p class="lead">Every CSR term used in this rulebook, and where the game facts came from.</p></header>
+
+  <h3><span>24.1</span> Glossary</h3>
+  <div class="dgrid">
+    <div class="d"><b>ET</b><span>Elapsed time. How long a car takes to cover the race distance.</span></div>
+    <div class="d"><b>PP</b><span>The performance rating of a car.</span></div>
+    <div class="d"><b>Evo points</b><span>Extra performance from fusion parts and tuning.</span></div>
+    <div class="d"><b>Tier</b><span>A car division, from Tier 1 to Tier 5.</span></div>
+    <div class="d"><b>Stage</b><span>The level of an upgrade part.</span></div>
+    <div class="d"><b>Fusion part</b><span>A brand-specific part, Uncommon, Rare or Epic.</span></div>
+    <div class="d"><b>Dyno</b><span>A paid test that shows exact tuning numbers.</span></div>
+    <div class="d"><b>Nitrous</b><span>A boost fired during the race.</span></div>
+    <div class="d"><b>Final drive</b><span>The transmission gearing control in tuning.</span></div>
+    <div class="d"><b>Perfect start</b><span>A launch timed to the green light.</span></div>
+    <div class="d"><b>Perfect shift</b><span>A gear change in the green zone.</span></div>
+    <div class="d"><b>Regulation race</b><span>A repeatable race with a fixed payout.</span></div>
+    <div class="d"><b>Ladder</b><span>A series of races against tougher opponents.</span></div>
+    <div class="d"><b>Restriction race</b><span>A race with a PP, weight or drive type limit.</span></div>
+    <div class="d"><b>Live Race</b><span>A real-time race against another player.</span></div>
+    <div class="d"><b>Crew</b><span>A group of racers, led by a crew leader.</span></div>
+    <div class="d"><b>Gold (GC)</b><span>The premium currency. It skips delivery times.</span></div>
+    <div class="d"><b>Cash</b><span>The basic currency for parts and cars.</span></div>
+    <div class="d"><b>Decal</b><span>A car sticker that adds cash to race payouts.</span></div>
+    <div class="d"><b>Seed</b><span>A driver's place in the bracket, set by best qualifying ET.</span></div>
+    <div class="d"><b>Bye</b><span>A free pass into the next bracket round.</span></div>
+    <div class="d"><b>AWD, FWD, RWD</b><span>All, front or rear wheel drive.</span></div>
+  </div>
+
+  <h3><span>24.2</span> Sources</h3>
+  <p class="note" style="margin-bottom:12px">Game facts come from community and publisher guides and can change when CSR Racing is updated. League rules are set by the IFA Council. If a game fact here is out of date, tell a Steward.</p>
+  <ul class="srcs">
+    <li><a href="https://en.wikipedia.org/wiki/CSR_Racing">CSR Racing, Wikipedia</a>: release, controls, distances, race types, tiers</li>
+    <li><a href="https://zyngasupport.helpshift.com/hc/en/52-csr-racing/faq/5004-what-are-the-race-types">Zynga Support: What are the race types</a>: Daily Battles, Regulation, Restriction</li>
+    <li><a href="https://csrracing-2.fandom.com/wiki/Car_Upgrades?oldid=1235">CSR Racing 2 wiki: Car Upgrades</a>: parts, stages, delivery times, fusion</li>
+    <li><a href="https://csrracing.fandom.com/wiki/Tier">CSR Racing wiki: Tier</a>: tier differences, Max PP</li>
+    <li><a href="https://www.pocketgamer.co.uk/csr-racing-2/how-to-tune-your-car-in-csr-racing-2-tires-nitro-and-final-drive/">PocketGamer: How to tune your car</a>: tuning unlock stages</li>
+    <li><a href="https://progameguides.com/csr-racing-2/csr-racing-2-tuning-guide-best-tuning-setups/">Pro Game Guides: Tuning guide</a>: PP and Evo points</li>
+    <li><a href="https://148apps.com/news/csr-racing-2-guide-to-all-game-modes">148Apps: Guide to all game modes</a>: Ladder, Regulation, crew battles</li>
+  </ul>
+</section>
+
 </main>
 
 <style>
@@ -1246,19 +1599,6 @@ footer b{color:var(--yellow)}
 (function(){
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-
-  /* start lights */
-  var lights=$("#lights"),lamps=$$(".lamp"),go=$("#go"),timers=[];
-  function lightsOut(){lights.classList.remove("on");lamps.forEach(function(l){l.style.background="";l.style.boxShadow=""});go.textContent="LIGHTS OUT"}
-  function runLights(){
-    timers.forEach(clearTimeout);timers=[];lightsOut();
-    if(reduce)return;
-    lamps.forEach(function(l,i){timers.push(setTimeout(function(){l.style.background="#ff3b30";l.style.boxShadow="0 0 22px 4px rgba(255,59,48,.65), inset 0 0 0 3px #ff8b84";go.textContent=(i+1)+" / 5"},500+i*550))});
-    timers.push(setTimeout(function(){lightsOut();go.textContent="GO GO GO";timers.push(setTimeout(function(){go.textContent="LIGHTS OUT"},1400))},500+5*550+900));
-  }
-  $("#replay").addEventListener("click",runLights);
-  if(reduce){var sv=$("#trk");if(sv&&sv.pauseAnimations)sv.pauseAnimations()}
-  runLights();
 
   /* nav chips + scroll spy */
   var arts=$$(".art"),chips=$("#chips");
@@ -1280,27 +1620,27 @@ footer b{color:var(--yellow)}
     "1.1":"governing bodies council race director stewards team principals drivers authority who decides",
     "1.2":"definitions glossary dnf dns dsq classified grid track limits fastest lap terms meaning",
     "1.3":"order of authority hierarchy conflict which rule wins bulletin",
-    "2.1":"weekend format practice qualifying sprint feature race schedule sessions length",
+    "2.1":"weekend format practice qualifying sprint feature race schedule sessions length 35 45 laps race length lap count",
     "2.2":"entries eligibility entry reserve discord nickname transfer second account cheating microphone",
     "2.3":"check-in checkin attendance absent absence withdraw late no show unexcused",
-    "2.4":"qualifying pole position lap time blocking deleted lap",
+    "2.4":"qualifying pole position pole point lap time blocking deleted lap",
     "2.5":"race start grid lights jump start formation lap overtaking",
     "2.6":"safety car red flag restart standing start",
     "2.7":"race finish chequered flag classification time penalty added",
     "3.1":"points scale score scoring win 25 podium shortened half points sprint reduced",
-    "3.2":"bonus points fastest lap pole position point",
+    "3.2":"bonus points fastest lap pole position point plus one +1",
     "3.3":"shortened races red flag ended early half points",
     "3.4":"championships drivers constructors title team standings",
     "3.5":"tie break tiebreak countback level on points equal",
     "4.1":"flags green yellow double yellow blue red black chequered meaning",
-    "4.2":"driving standards clean racing defending overtaking track limits white lines rejoin",
+    "4.2":"one move defend defending second move driving standards clean racing defending overtaking track limits white lines rejoin",
     "4.3":"collision fault contact crash divebomb rear contact incident blame racing incident",
     "4.4":"penalty scale punishment seconds time penalty jump start track limits warning drive-through grid drop disqualification ban",
     "4.5":"licence points license super licence ban 12 points penalty points",
     "4.6":"conduct behaviour respect toxic racism harassment exploits cheating chat fair play",
     "5.1":"car specification livery race number chassis modifications game version",
     "5.2":"setup tuning telemetry third-party tools locked",
-    "5.3":"driver aids assists traction control abs steering auto gears racing line",
+    "5.3":"driver aids assists brake assist no brake assist traction control abs steering auto gears racing line",
     "5.4":"tyres tires compounds soft medium hard fuel mandatory two compounds refuelling",
     "5.5":"pit lane pit stop speed limit 80 minimum stop box speeding",
     "5.6":"reliability damage disconnect disconnected offline lag crash rejoin dnf",
@@ -1351,10 +1691,38 @@ footer b{color:var(--yellow)}
     "17.2":"abbreviations acronyms dnf dns dsq sc dt gd tl fl wdc wcc",
     "17.3":"reading a decision format example",
     "17.4":"forms templates protest form decision document withdrawal team entry copy paste",
+    "18.1":"about the game csr racing drag racing mobile quarter mile half mile controls tap",
+    "18.2":"circuit rules apply csr mapping not used qualifying bracket et",
+    "18.3":"game version update app store",
+    "19.1":"tiers tier 1 tier 5 car divisions higher tier lower tier regulation",
+    "19.2":"car stats power weight grip shift time pp evo points stars drive type awd fwd rwd",
+    "19.3":"classes event limits max pp tier event drive type manufacturer open event",
+    "19.4":"car declaration garage screenshot declare car",
+    "20.1":"parts engine turbo intake nitrous body tires transmission seven parts",
+    "20.2":"stages delivery import parts stage 4 stage 5 stage 6 delivery time",
+    "20.3":"fusion parts uncommon rare epic stars key rolls",
+    "20.4":"cash gold gc mechanic boost currency decals",
+    "20.5":"league upgrade rules allowed parts mechanic macros auto tap",
+    "21.1":"tuning controls nitrous tires transmission final drive unlock stage 2 stage 3 stage 4",
+    "21.2":"pp evo points performance fusion",
+    "21.3":"testing tune test run dyno half mile top speed",
+    "21.4":"league tuning rules lock screenshot tune check",
+    "22.1":"race types regulation ladder daily battles restriction crew battles live races cup events manufacturer car specific",
+    "22.2":"skills perfect start perfect shift nitrous green zone launch quarter half",
+    "23.1":"event format qualifying bracket knockout best of 3 final best of 5 sprint seed bye",
+    "23.2":"how a match is raced head to head live race et compare ready voice channel",
+    "23.3":"on time late forfeit ready 5 minutes",
+    "23.4":"proof screen recording result screen et speed shift ratings screenshot",
+    "23.5":"ties rerun repeated seed",
+    "23.6":"crashes lag quitting game crash rerun",
+    "23.7":"points drag event semi finalists fastest et",
+    "23.8":"drag statistics best et average et match record perfect start rate perfect shift rate",
+    "24.1":"glossary terms et pp evo tier stage fusion dyno nitrous seed bye",
+    "24.2":"sources links references wikipedia",
     "9.1":"version history edition changelog",
     "9.2":"open items to do council confirm platform calendar"
   };
-  var AKW={"1":"preamble scope governance","2":"sporting regulations","3":"points championships","4":"flags conduct penalties","5":"technical regulations","6":"statistics records","7":"protests appeals","8":"discord communication channels announcements tickets stream","9":"amendments changes publication","10":"driver licence safety rating","11":"team regulations","12":"race control procedures","13":"stewards disciplinary","14":"streaming media branding","15":"season calendar awards","16":"rulings scenarios faq questions","17":"penalty codes abbreviations forms appendix"};
+  var AKW={"1":"preamble scope governance","2":"sporting regulations","3":"points championships","4":"flags conduct penalties","5":"technical regulations","6":"statistics records","7":"protests appeals","8":"discord communication channels announcements tickets stream","9":"amendments changes publication","10":"driver licence safety rating","11":"team regulations","12":"race control procedures","13":"stewards disciplinary","14":"streaming media branding","15":"season calendar awards","16":"rulings scenarios faq questions","17":"penalty codes abbreviations forms appendix","18":"csr racing edition game","19":"cars tiers classes","20":"upgrades parts stages fusion","21":"tuning pp dyno","22":"race types driving skill","23":"league drag format bracket","24":"csr glossary sources"};
   function norm(s){return s.replace(/\s+/g," ").trim()}
   arts.forEach(function(a,ai){
     var kids=Array.prototype.slice.call(a.children),cur=null;
@@ -1385,11 +1753,11 @@ footer b{color:var(--yellow)}
   function lab(e){
     var t=e.tagName,txt=norm(e.textContent);
     if(t==="TR"){var c=e.cells;return {l:c.length>1?norm(c[0].textContent)+" · "+norm(c[1].textContent):norm(c[0].textContent),t:txt}}
-    var h=e.querySelector("h4,b,.tagline,small");
+    var h=e.querySelector("h4,b,.tagline")||e.querySelector("small");
     if(h&&t!=="LI"){var hl_=norm(h.textContent);var rest=txt.replace(hl_,"").trim();return {l:hl_,t:txt,s:rest}}
     return {l:txt.length>96?txt.slice(0,94)+"…":txt,t:txt};
   }
-  var ITEMSEL="li, tbody tr, .flag, .card, .d, .step, .tyre, .rec > div, .tl > div";
+  var ITEMSEL="li, tbody tr, .flag, .card, .d, .step, .tyre, .rec > div, .tl > div, .part, .bracket > div";
   $$(ITEMSEL).forEach(function(e){
     if(e.closest("[data-nf]")||e.closest("nav")||e.closest(".quick")||e.closest(".lic"))return;
     var rule=e.closest("details.rule"),art=e.closest(".art");if(!art)return;
@@ -1437,7 +1805,7 @@ footer b{color:var(--yellow)}
     for(i=0;i<s.length;i++){if(mask[i]&&!open){out+="<mark>";open=true}if(!mask[i]&&open){out+="</mark>";open=false}out+=hesc(s[i])}
     return open?out+"</mark>":out;
   }
-  var POP=[["Jump start","jump start"],["Track limits","track limits"],["Tie-break","tie break"],["Blue flag","blue flag"],["Safety car","safety car"],["Disconnected","disconnect"],["Fastest lap","fastest lap"],["Tyres","tyres"],["Appeal","appeal"],["Qualifying","qualifying"],["Licence ban","licence"],["Points scale","points scale"]];
+  var POP=[["Tuning","tuning"],["Nitrous","nitrous"],["Fusion parts","fusion"],["Car tiers","tier"],["Bracket","bracket"],["Dyno","dyno"],["Jump start","jump start"],["Track limits","track limits"],["Tie-break","tie break"],["Disconnected","disconnect"],["Licence ban","licence"],["Points scale","points scale"]];
   function row(i,n,t,sub,go){return '<div class="ri" role="option" id="ro'+i+'" data-i="'+i+'"><span class="n">'+hesc(n)+'</span><div><b>'+t+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</div><span class="go">'+go+'</span></div>'}
   function openRes(){res.hidden=false;qi.setAttribute("aria-expanded","true")}
   function closeRes(){res.hidden=true;qi.setAttribute("aria-expanded","false");sel=-1}
